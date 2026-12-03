@@ -1,0 +1,163 @@
+:root {
+  --red: #e53935;
+  --green: #43a047;
+  --yellow: #fdd835;
+  --blue: #1e88e5;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- ظاهر iOS ---------- */
+body.ios {
+  --accent: #007aff;
+  --bg: #f2f2f7;
+  --surface: rgba(255, 255, 255, .72);
+  --text: #000;
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Vazirmatn, Tahoma, sans-serif;
+}
+body.dark { --bg: #000; --surface: rgba(44, 44, 46, .75); --text: #fff; }
+
+/* ---------- ظاهر Android (Material 3) ---------- */
+body.android {
+  --accent: #6750a4;
+  --bg: #fef7ff;
+  --surface: #f3edf7;
+  --text: #1d1b20;
+  --radius: 24px;
+  --font: Roboto, Vazirmatn, Tahoma, sans-serif;
+}
+body.android.dark { --bg: #141218; --surface: #211f26; --text: #e6e0e9; }
+
+/* ---------- ظاهر دسکتاپ ---------- */
+body.desktop {
+  --accent: #4f46e5;
+  --bg: #eef0f5;
+  --surface: #fff;
+  --text: #111;
+  --radius: 12px;
+  --font: Vazirmatn, Tahoma, sans-serif;
+}
+body.desktop.dark { --bg: #15161c; --surface: #1f2029; --text: #eee; }
+
+/* ---------- چیدمان ---------- */
+.app {
+  min-height: 100%;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+.screen { display: none; flex-direction: column; align-items: center; gap: 14px; min-height: calc(100vh - 24px); }
+.screen.active { display: flex; }
+.hidden { display: none !important; }
+h1 { font-size: 26px; margin: 20px 0 8px; }
+h2 { margin: 0; font-size: 22px; text-align: center; }
+p { margin: 0; }
+
+.cards { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 520px; }
+.card { flex: 1 1 200px; min-height: 110px; font-size: 20px; }
+.panel {
+  width: 100%; max-width: 520px; background: var(--surface); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: center;
+}
+.ios .panel { backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); }
+.android .panel { box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 16px; }
+
+/* ---------- دکمه‌ها ---------- */
+.btn {
+  min-height: 52px; min-width: 110px; padding: 0 20px; border: 0; border-radius: var(--radius);
+  background: var(--accent); color: #fff; font: inherit; font-size: 17px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation; transition: opacity .2s, transform .15s;
+}
+.btn:disabled { opacity: .4; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.ios .btn:active { opacity: .6; }
+.android .btn { border-radius: 999px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); font-weight: 500; }
+.android .btn:active { transform: scale(.97); }
+.bar .btn { min-width: auto; min-height: 40px; padding: 0 12px; font-size: 14px; }
+
+.seg { display: flex; gap: 3px; padding: 3px; width: 100%; background: rgba(120, 120, 128, .16); border-radius: var(--radius); }
+.seg button {
+  flex: 1; min-height: 40px; border: 0; background: transparent; color: var(--text);
+  border-radius: calc(var(--radius) - 4px); font: inherit; cursor: pointer;
+}
+.seg button.on { background: var(--surface); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+
+/* ---------- نوار بالا و وضعیت ---------- */
+.bar { width: 100%; max-width: 560px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bar span { font-weight: 700; font-size: 18px; }
+.status { font-size: 17px; min-height: 24px; text-align: center; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 6px; vertical-align: middle; background: var(--k); }
+
+/* ---------- صفحه بازی ---------- */
+.board {
+  position: relative; display: grid; direction: ltr; gap: 1px;
+  width: min(94vw, 64vh, 520px); aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+}
+.board.snake { background: #444; }
+.board.ludo { gap: 0; background: transparent; }
+.cell { position: relative; background: #fff; color: #555; font-size: clamp(9px, 2.2vw, 13px); }
+.snake .cell.alt { background: #fff8e1; }
+.ludo .cell { box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18); }
+.ludo .cell.void { background: transparent; box-shadow: none; }
+.ludo .cell.center { background: #fff; }
+.cell .num { position: absolute; top: 1px; left: 2px; font-size: .75em; opacity: .7; }
+.cell.zone { background: var(--k); }
+.cell.start { background: var(--k); }
+.cell.slot::after {
+  content: ""; position: absolute; inset: 25%; border-radius: 50%;
+  background: #fff; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .3);
+}
+.tokens { position: absolute; inset: 0; z-index: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 1px; }
+.tok {
+  display: block; width: 42%; aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); background: var(--k);
+}
+.ludo .tok { width: 46%; }
+.tok.mv { animation: pulse 1s ease-in-out infinite; cursor: pointer; }
+@keyframes pulse { 50% { transform: scale(1.18); } }
+
+/* رنگ‌ها */
+.red { --k: var(--red); }
+.green { --k: var(--green); }
+.yellow { --k: var(--yellow); }
+.blue { --k: var(--blue); }
+
+/* خط مار و نردبان */
+.board svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.board svg line, .board svg path { vector-effect: non-scaling-stroke; fill: none; }
+.ladder { stroke: #8d6e63; stroke-width: 2.5; }
+.sn-line { stroke: #2e7d32; stroke-width: 4; stroke-linecap: round; }
+
+.tray { display: flex; gap: 6px; min-height: 26px; align-items: center; justify-content: center; }
+.tray .tok { width: 22px; }
+.tray:empty { display: none; }
+.ludo ~ .tray { display: none; }
+
+/* تاس */
+.controls { display: flex; align-items: center; gap: 16px; }
+.dice {
+  width: 76px; height: 76px; border-radius: var(--radius); background: var(--surface);
+  display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+.dice.roll { animation: roll .45s ease-out; }
+@keyframes roll { from { transform: rotate(-200deg) scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.msg { min-height: 22px; font-size: 15px; text-align: center; opacity: .85; }
+
+/* پنجره برنده */
+.overlay { position: fixed; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, .4); }
+.overlay .panel { max-width: 340px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tok.mv, .dice.roll { animation: none; }
+}
